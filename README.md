@@ -20,7 +20,9 @@ C:\Users\Hp\OneDrive\Documents\docker-react-cicd
 |-- Dockerfile
 |-- index.html
 |-- nginx.conf
+|-- render.yaml
 |-- package.json
+|-- vercel.json
 `-- vite.config.js
 ```
 
@@ -31,6 +33,8 @@ C:\Users\Hp\OneDrive\Documents\docker-react-cicd
 - Nginx production config with gzip, caching, and SPA fallback
 - Build-time environment variable injection with `VITE_` variables
 - GitHub Actions CI/CD workflow for tests, build, Docker image, GHCR push, and Slack notifications
+- Vercel deployment config for SPA hosting
+- Render blueprint config for Docker deployment
 
 ## Full Commands
 
@@ -104,6 +108,35 @@ Set these in GitHub repository variables if you want production-specific values 
 - `ghcr.io/<owner>/docker-react-cicd:latest`
 - `ghcr.io/<owner>/docker-react-cicd:sha-<shortsha>`
 
+## Deploy To Vercel
+
+This repo includes [vercel.json](vercel.json) so Vercel treats the app as a Vite project, builds to `dist`, and rewrites all SPA routes back to `index.html`.
+
+1. Log in to Vercel.
+2. Click `Add New...` → `Project`.
+3. Import `naveen7-learn/docker-react-cicd`.
+4. Confirm:
+   - Framework Preset: `Vite`
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+5. Add project environment variables:
+   - `VITE_APP_TITLE`
+   - `VITE_API_BASE_URL`
+6. Click `Deploy`.
+
+## Deploy To Render
+
+This repo includes [render.yaml](render.yaml) so Render can create a Docker web service from the existing `Dockerfile`.
+
+1. Log in to Render.
+2. Click `New +` → `Blueprint`.
+3. Connect GitHub and choose `naveen7-learn/docker-react-cicd`.
+4. Render will detect `render.yaml`.
+5. Review the service name and env vars.
+6. Click `Apply`.
+
+Render will build the Docker image and serve the app through Nginx on port `8080`.
+
 ## Step-By-Step Execution Guide
 
 1. Open this folder in VS Code: `C:\Users\Hp\OneDrive\Documents\docker-react-cicd`
@@ -116,6 +149,8 @@ Set these in GitHub repository variables if you want production-specific values 
 8. Add `SLACK_WEBHOOK_URL` in repository secrets
 9. Add optional repository variables for your production environment
 10. Push to `main` to trigger the CI/CD workflow
+11. Import the GitHub repo into Vercel for frontend hosting
+12. Import the GitHub repo into Render for Docker-based hosting
 
 ## Best Practices Included
 

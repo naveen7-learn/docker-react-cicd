@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: docker-react-cicd
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    dockerfilePath: ./Dockerfile
+    envVars:
+      # These are safe public build-time values for the frontend bundle.
+      - key: VITE_APP_TITLE
+        value: Production React Docker App
+      - key: VITE_API_BASE_URL
+        value: https://api.example.com
